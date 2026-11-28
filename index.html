@@ -7,50 +7,75 @@
     <title>Gedachtenis 2026</title>
 
     <style>
+        :root {
+            --navy: #18324a;
+            --gold: #b99a5b;
+            --cream: #f7f4ed;
+            --paper: #fffefb;
+            --ink: #273746;
+            --line: #ded8c9;
+        }
+
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            width: 96%;
-            margin: 25px auto;
+            font-family: Georgia, "Times New Roman", serif;
+            max-width: 1180px;
+            min-height: 100vh;
+            margin: 0 auto;
             padding: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(185, 154, 91, 0.12), transparent 28rem),
+                linear-gradient(135deg, #fbfaf6 0%, var(--cream) 100%);
         }
 
         .lied-titel {
-            margin: 24px 0 8px;
-            color: darkblue;
+            margin: 0 0 16px;
+            color: var(--navy);
+            font-size: clamp(1.25rem, 2vw, 1.55rem);
         }
 
-        /* Partituur links, speler rechts */
         .lied {
             display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            margin-bottom: 40px;
+            gap: 24px;
+            align-items: stretch;
+            margin: 12px 22px 44px;
+            padding: 18px;
+            overflow: hidden;
+            background: rgba(255, 254, 251, 0.92);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 14px 36px rgba(24, 50, 74, 0.08);
         }
 
-        /* Partituur */
         .partituur {
-            flex: 0 1 800px;
+            flex: 1 1 58%;
             min-width: 0;
         }
 
         .partituur img {
             display: block;
             width: 100%;
-            max-width: 800px;
+            max-height: 720px;
+            object-fit: contain;
             height: auto;
+            border-radius: 8px;
+            background: white;
         }
 
-        /* Ruimte voor MP3 of MP4 */
         .speler {
-            flex: 0 1 600px;
+            flex: 1 1 42%;
             min-width: 0;
+            align-self: center;
         }
 
-        /* MP3-speler */
         .speler audio {
             display: block;
             width: 350px;
@@ -58,23 +83,159 @@
             margin: 0;
         }
 
-        /* MP4-video */
         .speler video {
             display: block;
-            width: 75%;
-            max-width: 600px;
+            width: 100%;
             height: auto;
             margin: 0;
+            border-radius: 12px;
+            background: #101820;
+            box-shadow: 0 10px 24px rgba(24, 50, 74, 0.16);
+        }
+
+        .alles-spelen {
+            display: grid;
+            grid-template-columns: auto minmax(260px, 420px) 1fr;
+            gap: 16px;
+            align-items: center;
+            margin: 24px 22px 46px;
+            padding: 16px;
+            background: rgba(24, 50, 74, 0.96);
+            border: 1px solid rgba(185, 154, 91, 0.65);
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(24, 50, 74, 0.22);
+            backdrop-filter: blur(8px);
+        }
+
+        .alles-spelen button {
+            min-height: 44px;
+            padding: 11px 16px;
+            border: 1px solid var(--gold);
+            border-radius: 999px;
+            background: var(--gold);
+            color: var(--navy);
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .lied-knoppen {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 8px;
+        }
+
+        .lied-knoppen button {
+            min-height: 40px;
+            padding: 9px 12px;
+            border: 1px solid rgba(185, 154, 91, 0.75);
+            border-radius: 9px;
+            background: #f7f4ed;
+            color: var(--navy);
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .lied-knoppen button:hover,
+        .lied-knoppen button[aria-pressed="true"] {
+            background: #e8d8b5;
+        }
+
+        .alles-spelen video {
+            display: block;
+            width: 100%;
+            max-height: 230px;
+            border-radius: 10px;
+            background: #101820;
+        }
+
+        #alles-spelen-status {
+            margin: 0;
+            color: #f7f4ed;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .alles-spelen button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        body > h1,
+        body > h2,
+        body > h4 {
+            margin-left: 22px;
+            margin-right: 22px;
+        }
+
+        body > h1 {
+            margin-top: 0;
+            padding: 54px 22px 28px;
+            color: var(--navy);
+            text-align: center;
+            background:
+                linear-gradient(135deg, #e8eef0, #f1e8d5);
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 12px 30px rgba(24, 50, 74, 0.16);
+            font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+            letter-spacing: 0.02em;
+        }
+
+        body > h2 {
+            margin-top: 52px;
+            margin-bottom: 6px;
+            padding: 14px 18px 12px;
+            color: var(--navy);
+            border-left: 5px solid var(--gold);
+            background: linear-gradient(90deg, rgba(185, 154, 91, 0.13), transparent);
+            font-size: clamp(1.45rem, 3vw, 2rem);
+        }
+
+        body > h3 {
+            margin-left: 22px;
+            margin-right: 22px;
+        }
+
+        body > h4 {
+            color: #536170;
+            font-family: Arial, sans-serif;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .alles-spelen {
+                grid-template-columns: 1fr;
+            }
+
+            .alles-spelen video {
+                max-height: none;
+            }
+
+            .lied {
+                flex-direction: column;
+            }
         }
 
         @media (max-width: 800px) {
             .lied {
                 flex-direction: column;
+                margin-left: 12px;
+                margin-right: 12px;
             }
 
             .partituur,
             .speler {
                 width: 100%;
+            }
+
+            body > h1,
+            body > h2,
+            body > h3,
+            body > h4,
+            .alles-spelen {
+                margin-left: 12px;
+                margin-right: 12px;
             }
         }
     </style>
@@ -82,18 +243,35 @@
 
 <body>
 
-<h1>SCHEMA UITVAART Met eucharistie bij onbeschikbaarheid koorleider</h1>
+<h1>SCHEMA UITVAART met eucharistie </h1>
+<h1>bij onbeschikbaarheid koorleider</h1>
 <h2>Sint-Barbarakerk te Maldegem</h2>
 <h4>Koorleidster: Myriam Veirman</h4>
 <h4>Koor: Sint-Barbara Koor</h4>
-<h4>Koorleden zingen in, een half uur voor aanvang plechtigheid</h4>
+<h4>Koorleden zingen een half uur voor aanvang van de plechtigheid.</h4>
 
+<div class="alles-spelen">
+    <button id="alles-spelen-knop" type="button">Alle beschikbare liederen achter elkaar spelen</button>
+    <video id="alles-spelen-speler" controls></video>
+    <p id="alles-spelen-status" aria-live="polite"></p>
+    <div class="lied-knoppen" role="group" aria-label="Kies een lied om af te spelen">
+        <button type="button" data-lied-index="0" aria-pressed="false">NR01 — Requiem</button>
+        <button type="button" data-lied-index="1" aria-pressed="false">NR02 — God heeft het eerste woord</button>
+        <button type="button" data-lied-index="2" aria-pressed="false">NR03 — Kyrie</button>
+        <button type="button" data-lied-index="3" aria-pressed="false">NR04 — Blijf mij nabij</button>
+        <button type="button" data-lied-index="4" aria-pressed="false">NR05 — Alleluia</button>
+        <button type="button" data-lied-index="5" aria-pressed="false">NR07 — Lief Vrouwke</button>
+        <button type="button" data-lied-index="6" aria-pressed="false">NR08 — Sanctus</button>
+        <button type="button" data-lied-index="7" aria-pressed="false">NR09 — Agnus Dei</button>
+        <button type="button" data-lied-index="8" aria-pressed="false">NR10 — Zo vriendelijk en veilig</button>
+        <button type="button" data-lied-index="9" aria-pressed="false">NR11 — Nader bij U, mijn God</button>
+        <button type="button" data-lied-index="10" aria-pressed="false">NR12 — Het mensenvolk</button>
+    </div>
+</div>
 
 <h2>Openingslied</h2>
 <h3 class="lied-titel">NR01 — Requiem (Map 002)</h3>
-<h4>Koor zingt eerst het refrein. 
-<h4>Dan zingt koorleider vers 1,4. </h4>
- <h4>Tenslotte zingt het koor opnieuw het refrein.</h4>
+<h4>Koor zingt eerst het refrein. Dan zingt de koorleider vers 1 en 4. Tenslotte zingt het koor opnieuw het refrein.</h4>
 <div class="lied">
     <div class="partituur"><img src="NR01_ZM002_Requiem.jpg" alt="Requiem"></div>
     <div class="speler"><video controls>
@@ -150,6 +328,7 @@
 <h3 class="lied-titel">NR06 — Wij bidden U verhoor ons heer</h3>
 <h4>Voor dit lied is de tekst noch de zang beschikbaar.</h4>
 
+<h2>Offerandezang</h2>
 <h3 class="lied-titel">NR07 — Lief Vrouwke (Map End)</h3>
 <h4>Koor zingt eerste drie strofen</h4>
 <div class="lied">
@@ -216,5 +395,86 @@
     </video></div>
 </div>
 
+<script>
+    const liederen = Array.from(
+        document.querySelectorAll('.lied .speler source[type="video/mp4"]')
+    ).map(source => source.getAttribute('src'));
+
+    const knop = document.getElementById('alles-spelen-knop');
+    const speler = document.getElementById('alles-spelen-speler');
+    const status = document.getElementById('alles-spelen-status');
+    const liedKnoppen = Array.from(document.querySelectorAll('.lied-knoppen button'));
+    let huidigLied = 0;
+    let aanHetSpelen = false;
+    let allesAfspelen = false;
+
+    async function speelLied(index, speelVolgende = false) {
+        huidigLied = index;
+        allesAfspelen = speelVolgende;
+        liedKnoppen.forEach((liedKnop, knopIndex) => {
+            liedKnop.setAttribute('aria-pressed', String(knopIndex === index));
+        });
+        speler.src = liederen[index];
+        status.textContent = `Lied ${index + 1} van ${liederen.length}: ${liederen[index]}`;
+
+        try {
+            await speler.play();
+        } catch (error) {
+            aanHetSpelen = false;
+            allesAfspelen = false;
+            knop.textContent = 'Alle beschikbare liederen achter elkaar spelen';
+            status.textContent = 'Het afspelen kon niet worden gestart.';
+        }
+    }
+
+    knop.addEventListener('click', () => {
+        if (aanHetSpelen) {
+            speler.pause();
+            aanHetSpelen = false;
+            allesAfspelen = false;
+            knop.textContent = 'Alle beschikbare liederen achter elkaar spelen';
+            status.textContent = 'Afspelen gestopt.';
+            return;
+        }
+
+        if (liederen.length === 0) {
+            status.textContent = 'Geen liederen beschikbaar.';
+            return;
+        }
+
+        aanHetSpelen = true;
+        knop.textContent = 'Stoppen';
+        speelLied(huidigLied, true);
+    });
+
+    liedKnoppen.forEach(liedKnop => {
+        liedKnop.addEventListener('click', () => {
+            aanHetSpelen = true;
+            knop.textContent = 'Stoppen';
+            speelLied(Number(liedKnop.dataset.liedIndex));
+        });
+    });
+
+    speler.addEventListener('play', () => {
+        aanHetSpelen = true;
+    });
+
+    speler.addEventListener('ended', () => {
+        if (allesAfspelen && huidigLied + 1 < liederen.length) {
+            speelLied(huidigLied + 1, true);
+        } else {
+            aanHetSpelen = false;
+            allesAfspelen = false;
+            if (huidigLied === liederen.length - 1) {
+                huidigLied = 0;
+                knop.textContent = 'Alle beschikbare liederen opnieuw spelen';
+                status.textContent = 'Alle liederen zijn afgespeeld.';
+            } else {
+                knop.textContent = 'Alle beschikbare liederen achter elkaar spelen';
+                status.textContent = 'Dit lied is afgelopen.';
+            }
+        }
+    });
+</script>
 </body>
 </html>
