@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gedachtenis 2026</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            width: 96%;
+            margin: 25px auto;
+            padding: 0;
+        }
+
+        .lied-titel {
+            margin: 24px 0 8px;
+            color: darkblue;
+        }
+
+        /* Partituur links, speler rechts */
+        .lied {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        /* Partituur */
+        .partituur {
+            flex: 0 1 800px;
+            min-width: 0;
+        }
+
+        .partituur img {
+            display: block;
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+        }
+
+        /* Ruimte voor MP3 of MP4 */
+        .speler {
+            flex: 0 1 600px;
+            min-width: 0;
+        }
+
+        /* MP3-speler */
+        .speler audio {
+            display: block;
+            width: 350px;
+            height: 200px;
+            margin: 0;
+        }
+
+        /* MP4-video */
+        .speler video {
+            display: block;
+            width: 75%;
+            max-width: 600px;
+            height: auto;
+            margin: 0;
+        }
+
+        @media (max-width: 800px) {
+            .lied {
+                flex-direction: column;
+            }
+
+            .partituur,
+            .speler {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>SCHEMA UITVAART Met eucharistie bij onbeschikbaarheid koorleider</h1>
+<h2>Sint-Barbarakerk te Maldegem</h2>
+<h4>Koorleidster: Myriam Veirman</h4>
+<h4>Koor: Sint-Barbara Koor</h4>
+<h4>Koorleden zingen in, een half uur voor aanvang plechtigheid</h4>
+
+
+<h2>Openingslied</h2>
+<h3 class="lied-titel">NR01 — Requiem (Map 002)</h3>
+<h4>Koor zingt eerst het refrein. 
+<h4>Dan zingt koorleider vers 1,4. </h4>
+ <h4>Tenslotte zingt het koor opnieuw het refrein.</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR01_ZM002_Requiem.jpg" alt="Requiem"></div>
+    <div class="speler"><video controls>
+        <source src="NR01_ZM002_Requiem.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+<h2>Lied aan het licht</h2>
+<h3 class="lied-titel">NR02 — God heeft het eerste woord (Map 040)</h3>
+<h4>Alternerend H/D. H zingen de eerste en de derde strofe, Dames zingen de tweede en de vierde.</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR02_ZM040_Godheeftheteerstewoord.jpg" alt="God heeft het eerste woord"></div>
+    <div class="speler"><video controls>
+        <source src="NR02_ZM040_Godheeftheteerstewoord.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+<h2>Heer, ontferm u</h2>
+<h3 class="lied-titel">NR03 — Kyrie (Map 007)</h3>
+<div class="lied">
+    <div class="partituur"><img src="NR03_ZM007_Kyrie.png" alt="Kyrie"></div>
+    <div class="speler"><video controls>
+        <source src="NR03_ZM007_Kyrie.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+<h2>Antwoordzang</h2>
+<h3 class="lied-titel">NR04 — Blijf mij nabij (ZJ811)</h3>
+<h4>Koor zingt eerste drie strofen</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR04_ZJ811_BlijfMijNabij.jpg" alt="Blijf mij nabij"></div>
+    <div class="speler"><video controls>
+        <source src="NR04_ZJ811_BlijfMijNabij.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+<h2>Alleluia</h2>
+<h3 class="lied-titel">NR05 — Alleluia (Map 012)</h3>
+<h4>Koorleider zingt strofe 1 en 2 na elkaar. Koor zingt Alleluia voor en na.</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR05_ZM012_Alleluia.png" alt="Alleluia, uw woorden"></div>
+    <div class="speler"><video controls>
+        <source src="NR05_ZM012_Alleluia.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+
+<h2>Voorbede</h2>
+<h3 class="lied-titel">NR06 — Wij bidden U verhoor ons heer</h3>
+<h4>Voor dit lied is de tekst noch de zang beschikbaar.</h4>
+
+<h3 class="lied-titel">NR07 — Lief Vrouwke (Map End)</h3>
+<h4>Koor zingt eerste drie strofen</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR07_ZMEnd_LiefVrouwke.png" alt="Lief Vrouwke"></div>
+    <div class="speler"><video controls>
+        <source src="NR07_ZMEnd_LiefVrouwke.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+
+<h2>Sanctus</h2>
+<h3 class="lied-titel">NR08 — Sanctus (Map 022)</h3>
+<div class="lied">
+    <div class="partituur"><img src="NR08_ZM022_Sanctus.png" alt="Sanctus"></div>
+    <div class="speler"><video controls>
+        <source src="NR08_ZM022_Sanctus.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+
+<h2>Agnus Dei</h2>
+<h3 class="lied-titel">NR09 — Agnus Dei (Map 024)</h3>
+<div class="lied">
+    <div class="partituur"><img src="NR09_ZM024_AgnusDei.png" alt="Agnus Dei"></div>
+    <div class="speler"><video controls>
+        <source src="NR09_ZM024_AgnusDei.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+
+<h2>Communiezang</h2>
+<h3 class="lied-titel">NR10 — Zo vriendelijk en veilig (ZJ530 of Map 063 (dit steekt echter niet in elke map))</h3>
+<h4>Koor zingt eerste drie strofen</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR10_ZJ530_ZoVriendelijkEnVeilig.jpg" alt="Zo vriendelijk en veilig"></div>
+    <div class="speler"><video controls>
+        <source src="NR10_ZJ530_ZoVriendelijkenVeilig.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+<h2>Afscheidszang</h2>
+<h3 class="lied-titel">NR11 — Nader bij U, mijn God (Map 051)</h3>
+<h4>Koor zingt eerste drie strofen</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR11_ZM051_NaderBijUMijnGod.png" alt="Nader bij U, mijn God"></div>
+    <div class="speler"><video controls>
+        <source src="NR11_ZM051_NaderBijUMijnGod.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+<h2>Ten Paradijze</h2>
+<h3 class="lied-titel">NR12 — Het mensenvolk dat in het duister leeft (ZJ919)</h3>
+<h4>Koor zingt eerste twee strofen</h4>
+<div class="lied">
+    <div class="partituur"><img src="NR12_ZJ919_HetMensenvolkTenPardijze.png" alt="Het mensenvolk dat in het duister leeft"></div>
+    <div class="speler"><video controls>
+        <source src="NR12_ZJ919_HetMensenvolkTenParadijze.mp4" type="video/mp4">
+        Uw browser ondersteunt geen video.
+    </video></div>
+</div>
+
+</body>
+</html>
